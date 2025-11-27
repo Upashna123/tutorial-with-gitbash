@@ -12,13 +12,17 @@ const initialState = {
 }
 
 // @register new user
+// In authSlice.js - Update the register thunk
 export const register = createAsyncThunk(
   'auth/register',
   async (user, thunkAPI) => {
     try {
       return await authService.register(user)
     } catch (err) {
-      console.log(err)
+      console.log("❌ FULL ERROR:", err)
+      console.log("❌ RESPONSE DATA:", err.response?.data) 
+      console.log("❌ RESPONSE STATUS:", err.response?.status) 
+      
       const message =
         (err.response && err.response.data && err.response.data.message) ||
         err.message ||
